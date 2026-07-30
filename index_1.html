@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年度行事曆暨工作計畫（第一版草案）</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap');
+
+  :root{
+    --ink:#17233D;
+    --paper:#F5F6F8;
+    --card:#FFFFFF;
+    --line:#DEE2E9;
+    --muted:#6B7488;
+    --p1:#3B5B92; --p1-bg:#EAF0F8;
+    --p2:#2E8B6F; --p2-bg:#E6F2ED;
+    --p3:#BC8226; --p3-bg:#F7EEDA;
+    --p4:#9C5A8C; --p4-bg:#F3E8F1;
+    --mark:#0E7C86; --mark-bg:#E1F1F2;
+    --serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PingFang TC",serif;
+    --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:40px 28px 64px;}
+
+  /* ---- Masthead ---- */
+  .eyebrow{
+    font-size:12.5px; letter-spacing:.22em; color:var(--p1);
+    font-weight:700; text-transform:none; margin-bottom:14px;
+    display:flex; gap:12px; align-items:center;
+  }
+  .eyebrow::after{content:""; height:1px; flex:1; background:var(--line);}
+  h1{
+    font-family:var(--serif); font-weight:700; font-size:34px;
+    line-height:1.25; margin:0 0 6px; letter-spacing:.01em;
+  }
+  .org{font-size:15px; color:var(--muted); margin:0 0 2px;}
+  .span{font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .thesis{
+    margin:22px 0 0; padding:16px 20px; background:var(--card);
+    border-left:4px solid var(--p1); border-radius:0 8px 8px 0;
+    font-size:15.5px; box-shadow:0 1px 2px rgba(23,35,61,.04);
+  }
+  .thesis b{color:var(--p1);}
+
+  /* ---- Section headings ---- */
+  .sec{margin-top:44px;}
+  .sec-h{
+    font-family:var(--serif); font-size:20px; font-weight:600;
+    margin:0 0 4px; display:flex; align-items:baseline; gap:10px;
+  }
+  .sec-h .no{
+    font-family:var(--sans); font-size:12px; font-weight:700;
+    color:#fff; background:var(--ink); border-radius:5px;
+    padding:2px 7px; letter-spacing:.05em;
+  }
+  .sec-sub{color:var(--muted); font-size:13.5px; margin:0 0 18px;}
+
+  /* ---- Two-column summary ---- */
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .panel{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:20px 22px;
+  }
+  .panel.decide{border-top:3px solid var(--mark);}
+  .panel.done{border-top:3px solid var(--p2);}
+  .panel h3{
+    margin:0 0 14px; font-size:15px; font-weight:700;
+    display:flex; align-items:center; gap:9px;
+  }
+  .tag{
+    font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:20px;
+  }
+  .tag.g{background:var(--p2-bg); color:var(--p2);}
+  .tag.m{background:var(--mark-bg); color:var(--mark);}
+  ul.clean{list-style:none; margin:0; padding:0;}
+  ul.clean li{
+    padding:9px 0 9px 24px; position:relative; font-size:14px;
+    border-top:1px dashed var(--line); line-height:1.5;
+  }
+  ul.clean li:first-child{border-top:none;}
+  .done ul.clean li::before{
+    content:"✓"; position:absolute; left:0; top:9px;
+    color:var(--p2); font-weight:700;
+  }
+  .decide ol.clean{list-style:none; margin:0; padding:0; counter-reset:d;}
+  .decide ol.clean li{
+    padding:9px 0 9px 28px; position:relative; font-size:14px;
+    border-top:1px dashed var(--line); line-height:1.5; counter-increment:d;
+  }
+  .decide ol.clean li:first-child{border-top:none;}
+  .decide ol.clean li::before{
+    content:counter(d); position:absolute; left:0; top:8px;
+    width:19px; height:19px; border-radius:50%; background:var(--mark);
+    color:#fff; font-size:11px; font-weight:700; text-align:center; line-height:19px;
+  }
+  li .lead{color:var(--muted); font-size:12.5px; display:block;}
+
+  /* ---- Legend ---- */
+  .legend{
+    display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 14px;
+    font-size:12.5px; color:var(--muted); align-items:center;
+  }
+  .legend .k{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:11px; height:11px; border-radius:3px; display:inline-block;}
+  .sym{font-weight:700; color:var(--ink);}
+
+  /* ---- Swim-lane grid ---- */
+  .gridwrap{
+    overflow-x:auto; border:1px solid var(--line); border-radius:10px;
+    background:var(--card); -webkit-overflow-scrolling:touch;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:150px repeat(17, minmax(78px,1fr));
+    min-width:900px;
+  }
+  .grid > div{border-bottom:1px solid var(--line); border-right:1px solid #EDF0F4;}
+  .yh, .mh{
+    background:#F0F2F6; font-size:11.5px; font-weight:700; color:var(--muted);
+    text-align:center; padding:7px 2px; position:sticky; top:0; z-index:2;
+    font-variant-numeric:tabular-nums;
+  }
+  .yh{background:var(--ink); color:#fff; letter-spacing:.08em;}
+  .corner{
+    position:sticky; left:0; top:0; z-index:4; background:var(--ink);
+  }
+  .lane-label{
+    position:sticky; left:0; z-index:1; background:var(--card);
+    padding:12px 12px; border-right:1px solid var(--line);
+  }
+  .lane-label .nm{font-weight:700; font-size:13.5px;}
+  .lane-label .rt{
+    display:block; font-size:11px; color:var(--muted); margin-top:4px; line-height:1.45;
+  }
+  .lane-label .bar{width:26px; height:4px; border-radius:3px; display:block; margin-bottom:7px;}
+  .cell{padding:6px 5px; min-height:60px; display:flex; flex-direction:column; gap:4px;}
+  .chip{
+    font-size:11px; line-height:1.35; padding:4px 6px; border-radius:6px;
+    font-weight:500;
+  }
+  .c1{background:var(--p1-bg); color:var(--p1);}
+  .c2{background:var(--p2-bg); color:var(--p2);}
+  .c3{background:var(--p3-bg); color:#8a5f16;}
+  .c4{background:var(--p4-bg); color:var(--p4);}
+  .chip.prop{background:transparent; border:1px dashed currentColor;}
+  .chip.ms{
+    background:var(--mark); color:#fff; font-weight:700;
+    box-shadow:0 1px 3px rgba(14,124,134,.35);
+  }
+  .lane1 .lane-label .bar{background:var(--p1);}
+  .lane2 .lane-label .bar{background:var(--p2);}
+  .lane3 .lane-label .bar{background:var(--p3);}
+  .lane4 .lane-label .bar{background:var(--p4);}
+  .startcol{box-shadow:inset 2px 0 0 var(--mark);}
+  .lane0 .lane-label .bar{background:var(--ink);}
+  .band{
+    grid-column:span 17; display:flex; align-items:center; padding:10px 14px; min-height:46px;
+    background:repeating-linear-gradient(90deg,#F3F5F9 0 calc(100%/17 - 1px),#E5E9F1 calc(100%/17 - 1px) calc(100%/17));
+  }
+  .band .txt{font-size:12px; font-weight:600; color:var(--ink);}
+  .band .txt b{color:var(--mark); font-weight:700; margin-right:6px;
+    background:#fff; padding:1px 7px; border-radius:20px; font-size:11px;}
+
+  /* ---- Appendix timeline ---- */
+  .tl{border-left:2px solid var(--line); margin:6px 0 0 8px; padding-left:0;}
+  .tl-item{position:relative; padding:0 0 20px 26px;}
+  .tl-item::before{
+    content:""; position:absolute; left:-7px; top:3px; width:12px; height:12px;
+    border-radius:50%; background:#fff; border:2px solid var(--p1);
+  }
+  .tl-item.key::before{background:var(--mark); border-color:var(--mark);}
+  .tl-when{font-weight:700; font-size:13px; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .tl-what{font-size:13.5px; color:#333B4F; margin-top:2px;}
+  .tl-what b{color:var(--mark);}
+
+  /* ---- Footer note ---- */
+  .note{
+    margin-top:40px; background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:16px 20px; font-size:12.5px; color:var(--muted);
+  }
+  .note b{color:var(--ink);}
+  .note p{margin:0 0 6px;}
+  .note p:last-child{margin:0;}
+
+  @media (max-width:720px){
+    .cols{grid-template-columns:1fr;}
+    h1{font-size:27px;}
+    .wrap{padding:28px 16px 48px;}
+  }
+  @media print{
+    @page{ size:A4 landscape; margin:10mm; }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body{background:#fff; font-size:12px;}
+    .wrap{max-width:none; padding:0;}
+    h1{font-size:26px;}
+    .gridwrap{overflow:visible; break-inside:avoid;}
+    .grid{min-width:0; grid-template-columns:120px repeat(17,1fr);}
+    .cell{min-height:auto; padding:5px 4px;}
+    .chip{font-size:9.5px; padding:3px 4px;}
+    .lane-label .nm{font-size:12px;}
+    .lane-label .rt{font-size:10px;}
+    .band .txt{font-size:10.5px;}
+    .sec{break-inside:avoid; margin-top:22px;}
+    .cols,.thesis,.panel,.tl-item{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Masthead -->
+  <div class="eyebrow">秘書長報告 · 第一版草案</div>
+  <h1>年度行事曆暨工作計畫</h1>
+  <p class="org">台中市人工智慧應用從業人員職業工會</p>
+  <p class="span">規劃期間　民國115年8月 – 116年12月（17個月）</p>
+
+  <!-- Summary two-column -->
+  <div class="sec">
+    <div class="sec-h"><span class="no">摘要</span>已定案 vs 待討論</div>
+    <p class="sec-sub">左欄請理事長確認並背書；右欄是需要與理事長討論的事項，也是本次報告的重點。</p>
+    <div class="cols">
+      <div class="panel done">
+        <h3><span class="tag g">已成形</span>請理事長確認</h3>
+        <ul class="clean">
+          <li>行事曆範圍：115年8月 – 116年12月</li>
+          <li>今年會員目標：<b>100 人（年底）</b>；40 人＝勞教補助門檻里程碑</li>
+          <li>四主軸架構：會務合規／招募加保／教育訓練／會員福利</li>
+          <li>5/1 三合一：會員大會＋模範勞工表揚＋會員清查</li>
+          <li>招募：官網＋AI 課漏斗；入會審查辦法已建立</li>
+          <li>課程分工：AI 課我們自辦；會員可上顧問工會小人提公開班（福利）</li>
+          <li>法定會務：理監事會每季一次（9月首場）、年度報備</li>
+        </ul>
+      </div>
+      <div class="panel decide">
+        <h3><span class="tag m">待討論</span>與理事長討論</h3>
+        <ol class="clean">
+          <li>AI 自辦課收費：非會員收費、會員免費<span class="lead">免費額度一萬？每年還是一次性？</span></li>
+          <li>AI 主題課要不要也走補助、與顧問工會公開班主題重疊如何處理</li>
+          <li>年度預算上限（辦課成本·健檢自付·福利支出）</li>
+          <li>會員旅遊今年辦不辦<span class="lead">建議延至第二年</span></li>
+          <li>模範勞工遴選：標準·名額·辦法<span class="lead">須於 3 月理監事會前定案</span></li>
+          <li>監事會與理事會：同日不同場，還是錯開</li>
+          <li>福利金：累積與動用原則</li>
+          <li>116 年度會員目標數（100 是今年，明年另訂）</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swim-lane grid -->
+  <div class="sec">
+    <div class="sec-h"><span class="no">總表</span>四主軸年度行事曆</div>
+    <p class="sec-sub">橫向為月份、縱向為四大主軸，一眼看全年節奏。左側藍線標示起點（115/08）。</p>
+    <div class="legend">
+      <span class="k"><span class="dot" style="background:var(--p1)"></span>會務合規</span>
+      <span class="k"><span class="dot" style="background:var(--p2)"></span>招募加保</span>
+      <span class="k"><span class="dot" style="background:var(--p3)"></span>教育訓練</span>
+      <span class="k"><span class="dot" style="background:var(--p4)"></span>會員福利</span>
+      <span class="k"><span class="sym">實色＝已定</span></span>
+      <span class="k"><span class="sym" style="border:1px dashed var(--muted);padding:0 5px;border-radius:4px">虛線＝建議待討論</span></span>
+      <span class="k"><span class="dot" style="background:var(--mark)"></span>里程碑</span>
+    </div>
+
+    <div class="gridwrap">
+      <div class="grid">
+        <!-- Year header row -->
+        <div class="corner"></div>
+        <div class="yh" style="grid-column:span 5;">2026　民國115</div>
+        <div class="yh" style="grid-column:span 12;">2027　民國116</div>
+
+        <!-- Month header row -->
+        <div class="mh corner" style="top:31px;">主軸 ＼ 月</div>
+        <div class="mh startcol">8月</div><div class="mh">9月</div><div class="mh">10月</div><div class="mh">11月</div><div class="mh">12月</div>
+        <div class="mh">1月</div><div class="mh">2月</div><div class="mh">3月</div><div class="mh">4月</div><div class="mh">5月</div><div class="mh">6月</div><div class="mh">7月</div><div class="mh">8月</div><div class="mh">9月</div><div class="mh">10月</div><div class="mh">11月</div><div class="mh">12月</div>
+
+        <!-- Lane 0 每月例行 (recurring band) -->
+        <div class="lane0"><div class="lane-label"><span class="bar"></span><span class="nm">每月例行</span><span class="rt">全期持續進行，不另列單日</span></div></div>
+        <div class="cell band"><span class="txt"><b>每月</b>加退保 · 會費收取 · 入會資格審查　｜　會員講座（每 1–2 月）　｜　顧問工會公開班進修</span></div>
+
+        <!-- Lane 1 會務合規 -->
+        <div class="lane1"><div class="lane-label"><span class="bar"></span><span class="nm">會務合規</span><span class="rt">法定必辦；會前 7 日發通知，監事會準用</span></div></div>
+        <div class="cell startcol lane1"></div>
+        <div class="cell lane1"><span class="chip c1">理監事會 ①（首場）</span></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"><span class="chip c1">理監事會 ②</span></div>
+        <div class="cell lane1"><span class="chip c1 prop">年度報備</span></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"><span class="chip c1">理監事會 ③〔前置會〕</span></div>
+        <div class="cell lane1"><span class="chip c1 prop">大會籌備</span></div>
+        <div class="cell lane1"><span class="chip c1">會員大會</span></div>
+        <div class="cell lane1"><span class="chip c1">理監事會 ④</span></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"><span class="chip c1">理監事會 ⑤</span></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"></div>
+        <div class="cell lane1"><span class="chip c1">理監事會 ⑥</span></div>
+
+        <!-- Lane 2 招募加保 -->
+        <div class="lane2"><div class="lane-label"><span class="bar"></span><span class="nm">招募加保</span><span class="rt">每季隨理監事會回報招募進度（對 100 人目標）</span></div></div>
+        <div class="cell startcol lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"><span class="chip ms">◎ 100 人（含 40 人門檻）</span></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"></div>
+        <div class="cell lane2"><span class="chip c2 prop">116 目標另訂</span></div>
+
+        <!-- Lane 3 教育訓練 -->
+        <div class="lane3"><div class="lane-label"><span class="bar"></span><span class="nm">教育訓練</span><span class="rt">健檢補助 500／2 年一次（依總工會排程）</span></div></div>
+        <div class="cell startcol lane3"><span class="chip c3">職安宣導 8/12</span><span class="chip c3">第六梯勞教 8/20</span></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"><span class="chip c3 prop">AI 入門課 ①</span></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"><span class="chip c3 prop">取總工會年度課表</span></div>
+        <div class="cell lane3"><span class="chip c3 prop">AI 入門課 ②</span></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"><span class="chip c3 prop">AI 入門課 ③</span></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"><span class="chip c3 prop">AI 入門課 ④</span></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"></div>
+        <div class="cell lane3"><span class="chip c3 prop">AI 入門課 ⑤</span></div>
+        <div class="cell lane3"></div>
+
+        <!-- Lane 4 會員福利 -->
+        <div class="lane4"><div class="lane-label"><span class="bar"></span><span class="nm">會員福利</span><span class="rt">以低成本、高頻率經營會員黏著度</span></div></div>
+        <div class="cell startcol lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"><span class="chip c4">模範勞工表揚</span></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"><span class="chip c4 prop">會員旅遊評估</span></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+        <div class="cell lane4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appendix: key nodes & lead-time -->
+  <div class="sec">
+    <div class="sec-h"><span class="no">附錄</span>關鍵節點與前置作業</div>
+    <p class="sec-sub">總表放不下的操作提醒——這些是「晚做就來不及」的前置動作。</p>
+    <div class="tl">
+      <div class="tl-item key">
+        <div class="tl-when">2026 / 08 下旬</div>
+        <div class="tl-what">送出 9 月理監事會開會通知（<b>法定會前 7 日送達</b>）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2026 / 09</div>
+        <div class="tl-what">第 1 次理監事會：定調全年、通過本行事曆、確立招募目標。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2026 / 12</div>
+        <div class="tl-what">第 2 次理監事會；<b>結算招募進度對 100 人目標</b>，未達標即時調整。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2027 / 01</div>
+        <div class="tl-what">辦理年度報備（決算後 30 日內）；向總工會索取年度課表與健檢時間。</div>
+      </div>
+      <div class="tl-item key">
+        <div class="tl-when">2027 / 03</div>
+        <div class="tl-what">第 3 次理監事會（<b>關鍵前置會</b>）——須議決：①模範勞工遴選辦法 ②會員大會議案 ③章程修正。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2027 / 04</div>
+        <div class="tl-what">會員大會籌備；會員清查前置——備妥欠費催繳與資格複核名單。</div>
+      </div>
+      <div class="tl-item key">
+        <div class="tl-when">2027 / 05（勞動節前）</div>
+        <div class="tl-what"><b>三合一大場</b>：會員大會＋模範勞工表揚＋會員清查。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">每季 · 會前 7 日</div>
+        <div class="tl-what">送達理監事會開會通知（法定）；理事會、監事會分別召集。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer note -->
+  <div class="note">
+    <p><b>每月例行：</b>已列於總表頂端帶狀區（加退保·會費·資格審查·會員講座·公開班進修），全期持續進行。</p>
+    <p><b>圖例：</b>實色＝已定案　·　虛線框＝建議待與理事長討論　·　◎＝里程碑。</p>
+    <p><b>說明：</b>本表為第一版草案，各項日期以正式確認為準；理監事會每 3 個月至少一次為《工會法》明定，會員大會每年至少一次。</p>
+  </div>
+
+</div>
+</body>
+</html>
